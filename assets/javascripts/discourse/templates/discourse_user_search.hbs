@@ -27,6 +27,10 @@
         <div class="instructions">未入力または-1で指定なし</div>
       </div>
       <div class="control-group">
+        <label class="control-label">卒業年度</label>
+        <input type="text" name="graduation_year" onchange={{action "filter"}}/>
+      </div>
+      <div class="control-group">
         <label class="control-label">文・理・文理</label>
         <select name="undergraduate" class="search-select" onchange={{action "filter"}} >
           <option value="">指定なし</option>
@@ -80,6 +84,7 @@
   <div id="display-setting-wrapper">
     <label>学生/社会人<input type="checkbox" name="state" checked onchange={{action "toggle_display"}}></label>
     <label>学年/社会人年数<input type="checkbox" name="grade_year" checked onchange={{action "toggle_display"}}></label>
+    <label>卒業年度<input type="checkbox" name="graduation_year" checked onchange={{action "toggle_display"}}></label>
     <label>文/理/文理<input type="checkbox" name="undergraduate" checked onchange={{action "toggle_display"}}></label>
     <label>在・卒業学校名<input type="checkbox" name="university" checked onchange={{action "toggle_display"}}></label>
     <label>留浪合計回数<input type="checkbox" name="repeat_year" checked onchange={{action "toggle_display"}}></label>
