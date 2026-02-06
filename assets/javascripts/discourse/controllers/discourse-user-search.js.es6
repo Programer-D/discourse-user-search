@@ -76,7 +76,8 @@ export default Controller.extend({
           }
         }
         if (graduation_year !== "") {
-          if (user.GraduationYear.indexOf(graduation_year) > -1) {
+          const graduationYearValue = user.GraduationYear ?? "";
+          if (String(graduationYearValue).indexOf(graduation_year) > -1) {
             check_flag_list.push(true);
           } else {
             check_flag_list.push(false);
