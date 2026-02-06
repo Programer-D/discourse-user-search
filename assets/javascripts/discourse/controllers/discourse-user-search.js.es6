@@ -3,6 +3,7 @@ let current_display_flag = {
   'user_name':true,
   'state': true,
   'grade_year': true,
+  'graduation_year': true,
   'undergraduate': true,
   'university': true,
   'repeat_year': true,
@@ -19,6 +20,7 @@ export default Controller.extend({
     'user_name':true,
     'state': true,
     'grade_year': true,
+    'graduation_year': true,
     'undergraduate': true,
     'university': true,
     'repeat_year': true,
@@ -32,6 +34,7 @@ export default Controller.extend({
       const user_name = form_data.get('user_name')
       const state = form_data.get('state')
       const grade_year = form_data.get('grade_year')
+      const graduation_year = form_data.get('graduation_year')
       const undergraduate = form_data.get('undergraduate')
       const university = form_data.get('university')
       const repeat_year = form_data.get('repeat_year')
@@ -39,15 +42,15 @@ export default Controller.extend({
       const occupation = form_data.get('occupation')
       const gender = form_data.get('gender')
 
-      if (user_name === "" && state === "" && (grade_year === "" || parseInt(grade_year) === -1) && undergraduate === "" &&
-          university === "" && repeat_year === "" && industry === "" && occupation === "" && gender === ""){
+      if (user_name === "" && state === "" && (grade_year === "" || parseInt(grade_year) === -1) && graduation_year === "" &&
+          undergraduate === "" && university === "" && repeat_year === "" && industry === "" && occupation === "" && gender === ""){
         return this.set('filtered_users',[])
         return 'not_search'
       }
 
       this.set('filtered_users', this.all_users.filter(user => {
-        if (user_name === "" && state === "" && (grade_year === "" || parseInt(grade_year) === -1) && undergraduate === "" &&
-          university === "" && repeat_year === "" && industry === "" && occupation === "" && gender === "") {
+        if (user_name === "" && state === "" && (grade_year === "" || parseInt(grade_year) === -1) && graduation_year === "" &&
+          undergraduate === "" && university === "" && repeat_year === "" && industry === "" && occupation === "" && gender === "") {
           return true
         }
         let check_flag_list = [];
@@ -67,6 +70,13 @@ export default Controller.extend({
         }
         if (grade_year !== "" && parseInt(grade_year) !== -1) {
           if (parseInt(user.GradeYear) === parseInt(grade_year)) {
+            check_flag_list.push(true);
+          } else {
+            check_flag_list.push(false);
+          }
+        }
+        if (graduation_year !== "") {
+          if (user.GraduationYear.indexOf(graduation_year) > -1) {
             check_flag_list.push(true);
           } else {
             check_flag_list.push(false);
